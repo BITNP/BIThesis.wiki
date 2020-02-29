@@ -1,5 +1,3 @@
-### 目录
-
 * [主页][home]
 * [如何开始][first_things_first]
 * [使用其中一个模板][using_one_of_the_templates]
