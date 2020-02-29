@@ -1,14 +1,9 @@
-[主页：Home][home]
-
-[如何开始：First things first][first_things_first]
-
-[使用其中一个模板：Using one of the templates][using_one_of_the_templates]
-
-[本科生开题报告：Proposal report][proposal_report]
-
-[本科生毕业论文：Graduation thesis][final_graduation_thesis]
-
-[本科生实验报告：Lab report][lab_report]
+##### [主页：Home][home]
+##### [如何开始：First things first][first_things_first]
+##### [使用其中一个模板：Using one of the templates][using_one_of_the_templates]
+##### [本科生开题报告：Proposal report][proposal_report]
+##### [本科生毕业论文：Graduation thesis][final_graduation_thesis]
+##### [本科生实验报告：Lab report][lab_report]
 
 
 [home]: https://github.com/spencerwooo/BIThesis/wiki
