@@ -1,7 +1,5 @@
 Under construction.
 
-# Proposal Report 开题报告
-
 <h6>本目录中包含有北京理工大学本科生毕业设计（论文）的开题报告模板。</h6>
 
 ## 熟悉项目
