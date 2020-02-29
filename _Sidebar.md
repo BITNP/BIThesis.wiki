@@ -1,10 +1,6 @@
-### Introduction
-
 [Home][home]
 
 [First things first][first_things_first]
-
-### Usage
 
 [Using one of the templates][using_one_of_the_templates]
 
