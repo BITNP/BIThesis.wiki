@@ -1,6 +1,14 @@
-Under construction.
+<h1>📕 本科生毕业设计：开题报告</h1>
 
-<h6>本目录中包含有北京理工大学本科生毕业设计（论文）的开题报告模板。</h6>
+[![](https://img.shields.io/badge/maintainer-@SpencerWoo-F80000?logo=github)](https://github.com/spencerwooo)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/spencerwooo/BIThesis?color=008080&logo=latex)](https://github.com/spencerwooo/BIThesis/releases/latest)
+
+<h6>本文档介绍了北京理工大学本科生毕业设计（论文）的开题报告模板使用方法。</h6>
+
+- [熟悉项目](#%e7%86%9f%e6%82%89%e9%a1%b9%e7%9b%ae)
+- [使用与编译方式](#%e4%bd%bf%e7%94%a8%e4%b8%8e%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
+  - [编译工具链](#%e7%bc%96%e8%af%91%e5%b7%a5%e5%85%b7%e9%93%be)
+- [你的内容从哪开始？](#%e4%bd%a0%e7%9a%84%e5%86%85%e5%ae%b9%e4%bb%8e%e5%93%aa%e5%bc%80%e5%a7%8b)
 
 ## 熟悉项目
 
@@ -29,7 +37,10 @@ Under construction.
 
 ## 使用与编译方式
 
-本部分建立在你已经在本机安装成功 TexLive、MacTeX 等 LaTeX 发行版，在终端（Windows PowerShell、macOS 或 Linux Terminal）中能够执行 `xelatex` 与 `biber` 等必备命令的基础上。由于 BIThesis 文章主体部分是中文，使用了 `ctex` 宏包，因此需要使用 `xelatex` 进行全文编译。由于参考文献部分使用了 BibLaTeX，因此需要使用 `biber` 进行参考文献的编译。
+本部分建立在你已经在本机安装成功 TexLive、MacTeX 等 LaTeX 发行版基础上，如果你还没有安装，请阅读 [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)。由于：
+
+- BIThesis 文章主体部分是中文，使用了 `ctex` 宏包，因此需要使用 `xelatex` 进行全文编译
+- 参考文献部分使用了 BibLaTeX，因此需要使用 `biber` 进行参考文献的编译。
 
 ### 编译工具链
 
@@ -90,3 +101,4 @@ Under construction.
 }
 ```
 
+## 你的内容从哪开始？

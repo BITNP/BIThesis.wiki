@@ -1,6 +1,13 @@
 <h6>🚧 正在维护，未达到最终版本，请谨慎使用。Under construction.</h6>
+<h1>📒 本科生毕业设计：毕业论文</h1>
 
-此文件夹中包含了北京理工大学毕业设计（论文）的全部内容，有关模板的使用方法更为详细的介绍。
+[![](https://img.shields.io/badge/maintainer-@SpencerWoo-F80000?logo=github)](https://github.com/spencerwooo)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/spencerwooo/BIThesis?color=008080&logo=latex)](https://github.com/spencerwooo/BIThesis/releases/latest)
+
+<h6>本文档介绍了北京理工大学本科生毕业设计最终毕业论文模板的使用方法。</h6>
+
+- [项目结构](#%e9%a1%b9%e7%9b%ae%e7%bb%93%e6%9e%84)
+- [编译方式](#%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
 
 ## 项目结构
 
