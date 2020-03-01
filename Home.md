@@ -1,4 +1,4 @@
-# BIThesis ![](https://raw.githubusercontent.com/spencerwooo/BIThesis/master/assets/bithesis_badge.svg?sanitize=true)
+# 📖 BIThesis ![](https://raw.githubusercontent.com/spencerwooo/BIThesis/master/assets/bithesis_badge.svg?sanitize=true)
 
 <h6>BIThesis: 适用于北京理工大学本科生的 LaTeX 模板</h6>
 
