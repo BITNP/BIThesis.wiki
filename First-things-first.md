@@ -8,7 +8,6 @@
 - [挑选合适的 LaTeX 编辑器](#%e6%8c%91%e9%80%89%e5%90%88%e9%80%82%e7%9a%84-latex-%e7%bc%96%e8%be%91%e5%99%a8)
   - [使用 VS Code 配合 LaTeX Workshop 插件编辑 LaTeX 文档](#%e4%bd%bf%e7%94%a8-vs-code-%e9%85%8d%e5%90%88-latex-workshop-%e6%8f%92%e4%bb%b6%e7%bc%96%e8%be%91-latex-%e6%96%87%e6%a1%a3)
   - [使用 TeXstudio 编辑 LaTeX 文档](#%e4%bd%bf%e7%94%a8-texstudio-%e7%bc%96%e8%be%91-latex-%e6%96%87%e6%a1%a3)
-- [熟悉简单的 LaTeX 语法](#%e7%86%9f%e6%82%89%e7%ae%80%e5%8d%95%e7%9a%84-latex-%e8%af%ad%e6%b3%95)
 
 ## 准备工作
 
@@ -152,4 +151,4 @@ TeXstudio 是老牌 LaTeX 编辑器，使用跨平台技术 Qt 编写而成。�
 >
 > 另外，如果你是特别不差钱的 Mac 用户，希望用最好用最牛逼的 LaTeX 编辑器，你也可以去购买目前售价 $29.99 美元（约合人民币 209.69 元）的 [Texpad](https://www.texpad.com/)。使用 macOS、iOS 原生技术栈开发，Texpad 可能是目前使用体验最顺滑的 LaTeX 编辑器，另外由于 Texpad 使用私有 LaTeX 发行版，使得 Texpad 支持实时预览成果 PDF 与双向同步滚动支持。有这方面需要（与金钱）的同学可以考虑入手。
 
-## 熟悉简单的 LaTeX 语法
+准备就绪后，我们就可以开始使用 BIThesis 提供的模板进行 LaTeX 文档的撰写啦！请继续阅读：[Using one of the templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)
