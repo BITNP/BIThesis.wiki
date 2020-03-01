@@ -3,6 +3,8 @@
 [![](https://img.shields.io/badge/maintainer-@Silvester-6e5773?logo=github)](https://github.com/Silverster98)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/spencerwooo/BIThesis?color=008080&logo=latex)](https://github.com/spencerwooo/BIThesis/releases/latest)
 
+<h2>目录</h2>
+
 - [熟悉项目](#%e7%86%9f%e6%82%89%e9%a1%b9%e7%9b%ae)
 - [使用与编译方式](#%e4%bd%bf%e7%94%a8%e4%b8%8e%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
 

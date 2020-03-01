@@ -1,5 +1,7 @@
 <h1>🍌 First things first</h1>
 
+<h2>目录</h2>
+
 - [准备工作](#%e5%87%86%e5%a4%87%e5%b7%a5%e4%bd%9c)
 - [下载合适的 LaTeX 发行版](#%e4%b8%8b%e8%bd%bd%e5%90%88%e9%80%82%e7%9a%84-latex-%e5%8f%91%e8%a1%8c%e7%89%88)
   - [Windows 和 Linux 系统](#windows-%e5%92%8c-linux-%e7%b3%bb%e7%bb%9f)
