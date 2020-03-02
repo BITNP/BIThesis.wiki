@@ -9,8 +9,11 @@
 
 - [熟悉项目](#%e7%86%9f%e6%82%89%e9%a1%b9%e7%9b%ae)
 - [使用与编译方式](#%e4%bd%bf%e7%94%a8%e4%b8%8e%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
-  - [编译工具链](#%e7%bc%96%e8%af%91%e5%b7%a5%e5%85%b7%e9%93%be)
-  - [你的内容从哪开始？](#%e4%bd%a0%e7%9a%84%e5%86%85%e5%ae%b9%e4%bb%8e%e5%93%aa%e5%bc%80%e5%a7%8b)
+  - [使用 Overleaf 直接打开](#%e4%bd%bf%e7%94%a8-overleaf-%e7%9b%b4%e6%8e%a5%e6%89%93%e5%bc%80)
+  - [在本地撰写](#%e5%9c%a8%e6%9c%ac%e5%9c%b0%e6%92%b0%e5%86%99)
+    - [使用 xelatex 编译](#%e4%bd%bf%e7%94%a8-xelatex-%e7%bc%96%e8%af%91)
+    - [使用 latexmk 编译](#%e4%bd%bf%e7%94%a8-latexmk-%e7%bc%96%e8%af%91)
+- [你的内容从哪开始？](#%e4%bd%a0%e7%9a%84%e5%86%85%e5%ae%b9%e4%bb%8e%e5%93%aa%e5%bc%80%e5%a7%8b)
 - [其他](#%e5%85%b6%e4%bb%96)
 
 ## 熟悉项目
@@ -38,12 +41,24 @@
 
 ## 使用与编译方式
 
+### 使用 Overleaf 直接打开
+
+本模板已经发布在 Overleaf 上，你可以打开直接使用：
+
+[![open in overleaf](https://img.shields.io/badge/open%20in-Overleaf-46a247?logo=overleaf&logoColor=white&style=for-the-badge)](https://www.overleaf.com/latex/templates/bei-jing-li-gong-da-xue-ben-ke-sheng-bi-ye-lun-wen-kai-ti-bao-gao-mo-ban/dgqdjptfqtrn)
+
+![](https://i.loli.net/2020/03/02/eLVlF3XsZfpoYkd.png)
+
+Overleaf 缺少一些微软版权字体（比如宋体、黑体等），因此如果你希望格式完全准确，请使用本机进行编辑。
+
+### 在本地撰写
+
 本部分建立在你已经在本机安装成功 TexLive、MacTeX 等 LaTeX 发行版基础上，如果你还没有安装，请阅读 [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)。由于：
 
 - BIThesis 文章主体部分是中文，使用了 `ctex` 宏包，因此需要使用 `xelatex` 进行全文编译
 - 参考文献部分使用了 BibLaTeX，因此需要使用 `biber` 进行参考文献的编译
 
-### 编译工具链
+#### 使用 xelatex 编译
 
 整个项目的编译工具链的顺序为：
 
@@ -58,35 +73,35 @@
 
 - `xelatex` 的编译命令为：
 
-```json
-{
-    "name": "xelatex",
-    "command": "xelatex",
-    "args": [
-        "-synctex=1",
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-pdf",
-        "-outdir=%OUTDIR%",
-        "-cd",
-        "%DOC%"
-    ],
-    "env": {}
-}
-```
+  ```json
+  {
+      "name": "xelatex",
+      "command": "xelatex",
+      "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-pdf",
+          "-outdir=%OUTDIR%",
+          "-cd",
+          "%DOC%"
+      ],
+      "env": {}
+  }
+  ```
 
 - `biber` 的编译命令为：
 
-```json
-{
-    "name": "biber",
-    "command": "biber",
-    "args": [
-        "%DOCFILE%"
-    ],
-    "env": {}
-}
-```
+  ```json
+  {
+      "name": "biber",
+      "command": "biber",
+      "args": [
+          "%DOCFILE%"
+      ],
+      "env": {}
+  }
+  ```
 
 那么，整个编译的 recipe 即为：
 
@@ -102,7 +117,41 @@
 }
 ```
 
-### 你的内容从哪开始？
+#### 使用 latexmk 编译
+
+如果你使用 `latexmk`，也可以使用如下的编译方法：
+
+- `latexmk` 的编译命令：
+
+  ```json
+  {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-xelatex",
+          "-outdir=%OUTDIR%",
+          "-cd",
+          "%DOC%"
+      ],
+      "env": {}
+  },
+  ```
+
+那么，整个编译的 recipe 即为：
+
+```json
+{
+    "name": "latexmk 🔃",
+    "tools": [
+        "latexmk"
+    ]
+},
+```
+
+## 你的内容从哪开始？
 
 开题报告项目结构相对来说比较简单，因此你只需要重点关注 `main.tex` 这一文件 —— 项目的主文件。你的内容应该从 `main.tex` [第 127 行](https://github.com/spencerwooo/BIThesis/blob/master/proposal-report/main.tex#L127) 的 `%内容开始` 开始。你需要重点关注的部分有：
 
