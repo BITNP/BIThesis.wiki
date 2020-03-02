@@ -1,4 +1,5 @@
-<h6>🚧 正在维护，未达到最终版本，请谨慎使用。Under construction.</h6>
+<h6>📝 本文档正在撰写。Under construction.</h6>
+
 <h1>📒 本科生毕业设计：毕业论文</h1>
 
 [![](https://img.shields.io/badge/maintainer-@SpencerWoo-F80000?logo=github)](https://github.com/spencerwooo)
@@ -10,6 +11,8 @@
 
 - [项目结构](#%e9%a1%b9%e7%9b%ae%e7%bb%93%e6%9e%84)
 - [编译方式](#%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
+
+<h6>注意：目前版本的毕业设计论文是按照北京理工大学计算机学院 2015 级毕业论文模板进行的设计与排版，如果 2016 级毕业论文模板有任何格式更新，我们会及时在这里更新。</h6>
 
 ## 项目结构
 
