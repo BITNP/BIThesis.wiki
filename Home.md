@@ -17,3 +17,4 @@ BIThesis 为各位提供了基于北京理工大学计算机学院教务处给�
 - [本科生开题报告：Proposal Report](https://github.com/spencerwooo/BIThesis/wiki/Proposal-Report)
 - [本科生毕业论文：Final Graduation Thesis](https://github.com/spencerwooo/BIThesis/wiki/Final-Graduation-Thesis)
 - [本科生实验报告：Lab Report](https://github.com/spencerwooo/BIThesis/wiki/Lab-Report)
+- [将 LaTeX 文档转换为 Word：Converting to Word](https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word)
