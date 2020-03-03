@@ -12,6 +12,8 @@
 
 ###### [本科生实验报告：Lab report][lab_report]
 
+###### [将 LaTeX 文档转换为 Word：Converting to Word][converting_to_word]
+
 <br>
 
 [home]: https://github.com/spencerwooo/BIThesis/wiki
@@ -20,4 +22,4 @@
 [proposal_report]: https://github.com/spencerwooo/BIThesis/wiki/Proposal-Report
 [final_graduation_thesis]: https://github.com/spencerwooo/BIThesis/wiki/Final-Graduation-Thesis
 [lab_report]: https://github.com/spencerwooo/BIThesis/wiki/Lab-Report
-
+[converting_to_word]: https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word
