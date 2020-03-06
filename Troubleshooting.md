@@ -6,6 +6,7 @@
 - [出现参考文献样式找不到的编译失败提示](#%e5%87%ba%e7%8e%b0%e5%8f%82%e8%80%83%e6%96%87%e7%8c%ae%e6%a0%b7%e5%bc%8f%e6%89%be%e4%b8%8d%e5%88%b0%e7%9a%84%e7%bc%96%e8%af%91%e5%a4%b1%e8%b4%a5%e6%8f%90%e7%a4%ba)
 - [无法使用代码高亮 minted 宏包](#%e6%97%a0%e6%b3%95%e4%bd%bf%e7%94%a8%e4%bb%a3%e7%a0%81%e9%ab%98%e4%ba%ae-minted-%e5%ae%8f%e5%8c%85)
   - [排查是否正确安装 Python 与 `pygments` 包](#%e6%8e%92%e6%9f%a5%e6%98%af%e5%90%a6%e6%ad%a3%e7%a1%ae%e5%ae%89%e8%a3%85-python-%e4%b8%8e-pygments-%e5%8c%85)
+  - [添加额外的编译参数](#%e6%b7%bb%e5%8a%a0%e9%a2%9d%e5%a4%96%e7%9a%84%e7%bc%96%e8%af%91%e5%8f%82%e6%95%b0)
   - [删除 `minted` 宏包的缓存文件夹](#%e5%88%a0%e9%99%a4-minted-%e5%ae%8f%e5%8c%85%e7%9a%84%e7%bc%93%e5%ad%98%e6%96%87%e4%bb%b6%e5%a4%b9)
 - [编译过慢，一次更改需要编译半分钟](#%e7%bc%96%e8%af%91%e8%bf%87%e6%85%a2%e4%b8%80%e6%ac%a1%e6%9b%b4%e6%94%b9%e9%9c%80%e8%a6%81%e7%bc%96%e8%af%91%e5%8d%8a%e5%88%86%e9%92%9f)
 
@@ -67,6 +68,54 @@ Error: Style 'gb7714-2015' not found.
 
 ```bash
 pip install pygments
+```
+
+### 添加额外的编译参数
+
+如果你出现了类似如下的编译报错：
+
+```
+Package minted Error: You must invoke LaTeX with the -shell-escape flag.
+```
+
+这是由于你的编译命令中没有添加 `-shell-escape` 参数，`minted` 宏包需要这一参数才能正确编译 LaTeX 文档。以 VS Code 的 LaTeX Workshop 为例，如果你使用 `xelatex` 编译，那么你需要将 `xelatex` 的编译参数修改如下：
+
+```diff
+{
+    "name": "xelatex",
+    "command": "xelatex",
+    "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
++       "-shell-escape",
+        "-outdir=%OUTDIR%",
+        "-cd",
+        "%DOC%"
+    ],
+    "env": {}
+}
+```
+
+如果你使用 `latexmk` 编译，那么你需要将 `latexmk` 的编译参数修改如下：
+
+```diff
+{
+    "name": "latexmk",
+    "command": "latexmk",
+    "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-xelatex",
++       "-shell-escape",
+        "-outdir=%OUTDIR%",
+        "-cd",
+        "%DOC%"
+    ],
+    "env": {}
+},
 ```
 
 ### 删除 `minted` 宏包的缓存文件夹
