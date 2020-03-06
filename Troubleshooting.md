@@ -31,7 +31,7 @@ fc-list :lang-zh > fclist.txt
 
 如果你发现自己系统中并没有这一字体，需要手动安装，那么你需要确保安装之后字体文件的名称为 `STXIHEI.TTF`。你可以在 Windows 的 `C:\Windows\Fonts` 目录下找到你系统全局安装的字体，找到「华文细黑」并「右键 » 属性」，确认如下图所示：
 
-![](https://user-images.githubusercontent.com/32114380/75876177-1f13b000-5e50-11ea-83f0-dd1595073a3d.png)
+<img src="https://user-images.githubusercontent.com/32114380/75876177-1f13b000-5e50-11ea-83f0-dd1595073a3d.png" alt="华文黑体字体文件" width="400px" height="auto"/>
 
 之后，重启电脑，刷新字体缓存，确认编译状况。
 

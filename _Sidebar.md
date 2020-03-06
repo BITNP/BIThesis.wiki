@@ -6,11 +6,15 @@
 
 ###### [使用其中一个模板：Using one of the templates][using_one_of_the_templates]
 
+##### 模板
+
 ###### [本科生开题报告：Proposal report][proposal_report]
 
 ###### [本科生毕业论文：Graduation thesis][final_graduation_thesis]
 
 ###### [本科生实验报告：Lab report][lab_report]
+
+##### 其他
 
 ###### [将 LaTeX 文档转换为 Word：Converting to Word][converting_to_word]
 
