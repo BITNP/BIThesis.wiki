@@ -12,9 +12,18 @@ BIThesis 为各位提供了基于北京理工大学计算机学院教务部给�
 
 这里是 BIThesis 的项目 Wiki，提供了 LaTeX 的基本安装方法、LaTeX 项目的使用方法、BIThesis 的编译方法……在使用 BIThesis 之前，请务必仔细阅读相关章节，只有清晰理解 BIThesis 的各部分内容与功能，我们才能借助 BIThesis 模板撰写优秀的论文。
 
+**开始**
+
 - [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)
 - [使用其中一个模板：Using one of the templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)
+
+**模板**
+
 - [本科生开题报告：Proposal Report](https://github.com/spencerwooo/BIThesis/wiki/Proposal-Report)
 - [本科生毕业论文：Final Graduation Thesis](https://github.com/spencerwooo/BIThesis/wiki/Final-Graduation-Thesis)
 - [本科生实验报告：Lab Report](https://github.com/spencerwooo/BIThesis/wiki/Lab-Report)
+
+**其他**
+
 - [将 LaTeX 文档转换为 Word：Converting to Word](https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word)
+- [疑难杂症：Troubleshooting](https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting)
