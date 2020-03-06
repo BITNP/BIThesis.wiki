@@ -1,5 +1,3 @@
-<h6>📝 本文档正在撰写。Under construction.</h6>
-
 <h1>📒 本科生毕业设计：毕业论文</h1>
 
 [![](https://img.shields.io/badge/maintainer-@SpencerWoo-F80000?logo=github)](https://github.com/spencerwooo)
@@ -197,14 +195,14 @@ Overleaf 版本的毕业论文模板中由于没有微软版权字体「华文�
 
 首先，你需要定义毕业设计论文的「中文标题」和「英文标题」，这两个「变量」将影响模板封面的渲染，以及后续摘要中出现的标题的渲染。
 
-中英文标题的定义位于 `main.tex` 的[第 65 至第 67 行](https://github.com/spencerwooo/BIThesis/blob/master/graduation-thesis/main.tex#L65-L67)：
+中英文标题的定义位于 `main.tex` 的 [第 65 至第 67 行](https://github.com/spencerwooo/BIThesis/blob/master/graduation-thesis/main.tex#L65-L67)：
 
 - 你可以通过控制 `\thesisTitle` 这一变量来控制整个论文的「中文标题」
 - 你可以通过控制 `\thesisTitleEN` 这一变量来控制整个项目的「英文标题」
 
 接下来，你需要定义你的个人信息，这些信息将被渲染在毕业设计论文的封面。个人信息包括你所在学院，你的专业、学号、姓名和指导教师。
 
-个人信息的定义位于 `main.tex` 的[第 69 行至第 74 行](https://github.com/spencerwooo/BIThesis/blob/master/graduation-thesis/main.tex#L69-L74)：
+个人信息的定义位于 `main.tex` 的 [第 69 行至第 74 行](https://github.com/spencerwooo/BIThesis/blob/master/graduation-thesis/main.tex#L69-L74)：
 
 - `\deptName`：你所在学院
 - `\majorName`：你所就读的专业
@@ -370,7 +368,6 @@ by the equation $E=mc^2$, discovered in 1905 by Albert Einstein.
       #compute the bitwise xor matrix
       M1 = bitxormatrix(genl1)
       M2 = np.triu(bitxormatrix(genl2),1)
-  ...
   \end{minted}
   ```
 
@@ -378,7 +375,9 @@ by the equation $E=mc^2$, discovered in 1905 by Albert Einstein.
 
 ![](https://i.loli.net/2020/03/07/Eu6VQtPbqXDoWO9.png)
 
-有关 `minted` 的更多使用方法，请阅读：[Code Highlighting with minted](https://www.overleaf.com/learn/latex/Code_Highlighting_with_minted)。如果你在使用 `minted` 的过程中遇到了任何问题，请阅读：[疑难杂症 Troubleshooting](https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting)。
+有关 `minted` 的更多使用方法，请阅读：[Code Highlighting with minted](https://www.overleaf.com/learn/latex/Code_Highlighting_with_minted)。
+
+如果你在使用 `minted` 的过程中遇到了任何问题，请阅读：[疑难杂症 Troubleshooting](https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting)。
 
 ### 算法模块
 
