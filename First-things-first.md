@@ -165,8 +165,10 @@ xelatex -no-pdf --interaction=nonstopmode main
 xelatex --interaction=nonstopmode main
 ```
 
-<h4>🤫 小声</h4>
+---
 
-<h6>另外，如果你是特别不差钱的 Mac 用户，希望用最好用最牛逼的 LaTeX 编辑器，你也可以去购买目前售价 $29.99 美元（约合人民币 209.69 元）的 <a href="https://www.texpad.com/">Texpad</a>。使用 macOS、iOS 原生技术栈开发，Texpad 可能是目前使用体验最顺滑的 LaTeX 编辑器，另外由于 Texpad 使用私有 LaTeX 发行版，使得 Texpad 支持实时预览成果 PDF 与双向同步滚动支持。有这方面需要（与金钱）的同学可以考虑入手。</h6>
+<h6>🤫 <strong>小声：</strong>另外，如果你是特别不差钱的 Mac 用户，希望用最好用最牛逼的 LaTeX 编辑器，你也可以去购买目前售价 $29.99 美元（约合人民币 209.69 元）的 <a href="https://www.texpad.com/">Texpad</a>。使用 macOS、iOS 原生技术栈开发，Texpad 可能是目前使用体验最顺滑的 LaTeX 编辑器，另外由于 Texpad 使用私有 LaTeX 发行版，使得 Texpad 支持实时预览成果 PDF 与双向同步滚动支持。有这方面需要（与金钱）的同学可以考虑入手。</h6>
+
+---
 
 准备就绪后，我们就可以开始使用 BIThesis 提供的模板进行 LaTeX 文档的撰写啦！请继续阅读：[Using one of the templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)
