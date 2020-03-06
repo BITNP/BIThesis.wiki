@@ -14,6 +14,8 @@
 
 ###### [将 LaTeX 文档转换为 Word：Converting to Word][converting_to_word]
 
+###### [疑难杂症：Troubleshooting][troubleshooting]
+
 <br>
 
 [home]: https://github.com/spencerwooo/BIThesis/wiki
@@ -23,3 +25,4 @@
 [final_graduation_thesis]: https://github.com/spencerwooo/BIThesis/wiki/Final-Graduation-Thesis
 [lab_report]: https://github.com/spencerwooo/BIThesis/wiki/Lab-Report
 [converting_to_word]: https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word
+[troubleshooting]: https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting
