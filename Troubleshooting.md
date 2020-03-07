@@ -70,6 +70,14 @@ Error: Style 'gb7714-2015' not found.
 pip install pygments
 ```
 
+之后，你需要确认可执行文件 `pygmentize.exe` 位于系统路径上。用如下的方法进行验证，如果出现类似输出，说明你的安装应该没有问题：
+
+```bash
+pygmentize -V
+```
+
+![](https://i.loli.net/2020/03/07/7rbUosdGfjhpaNC.png)
+
 ### 添加额外的编译参数
 
 如果你出现了类似如下的编译报错：
