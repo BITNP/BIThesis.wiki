@@ -27,6 +27,8 @@ Pandoc 详细的安装说明请见官方文档：[Installing pandoc](https://pan
 
   **关联阅读：**[「一行代码」搞定软件安装卸载，用 Scoop 管理你的 Windows 软件 ](https://sspai.com/post/52496)
 
+  当然你也可以直接在 [Pandoc 的 GitHub Release 页面](https://github.com/jgm/pandoc/releases/latest) 下载 Windows MSI 安装文件手动安装
+
 - 在 macOS 上你可以使用 Homebrew 包管理工具安装 pandoc：
 
   ```bash
