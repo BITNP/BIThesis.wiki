@@ -10,14 +10,13 @@
 - [挑选合适的 LaTeX 编辑器](#%e6%8c%91%e9%80%89%e5%90%88%e9%80%82%e7%9a%84-latex-%e7%bc%96%e8%be%91%e5%99%a8)
   - [使用 VS Code 配合 LaTeX Workshop 插件编辑 LaTeX 文档](#%e4%bd%bf%e7%94%a8-vs-code-%e9%85%8d%e5%90%88-latex-workshop-%e6%8f%92%e4%bb%b6%e7%bc%96%e8%be%91-latex-%e6%96%87%e6%a1%a3)
   - [使用 TeXstudio 编辑 LaTeX 文档](#%e4%bd%bf%e7%94%a8-texstudio-%e7%bc%96%e8%be%91-latex-%e6%96%87%e6%a1%a3)
-  - [徒手编译](#%e5%be%92%e6%89%8b%e7%bc%96%e8%af%91)
 
 ## 准备工作
 
 首先，在使用模板之前，你需要在本机安装 LaTeX 环境。一个完整的 LaTeX 环境包括：
 
-- 开源免费的 LaTeX 发行版（包含有必备的 LaTeX 编译器与有用的宏包），与……
-- 一个得心应手的 LaTeX 编辑器
+- 开源免费的 LaTeX 发行版（包含有必备的 LaTeX 编译器与有用的宏包）
+- 以及一个得心应手的 LaTeX 编辑器
 
 我们在 Windows、macOS 与 Linux 环境中均可以使用 LaTeX 进行文档撰写。按照操作系统的不同，我们分别进行介绍。
 
@@ -101,74 +100,22 @@ VS Code 是微软开发的基于 Electron 跨平台技术的新晋代码编辑�
     - 提供实时 LaTeX 文档字数统计的功能
     - 提供与参考文献管理工具 Zotero 连接的功能
 
-使用 VS Code 作为 LaTeX 编辑器时，我们需要特别配置编译工具 `tools` 与编译工具链 `recipes`。对于包含有目录、参考文献、图片与表格引用的 LaTeX 文档，我们往往需要使用多个编译工具串联编译，VS Code 就是在这里定义我们编译所使用的工具。
-
-VS Code 的设置项目可以通过快捷键 `Ctrl + ,`（macOS `Command + ,`）打开 UI 设置界面，之后点击右上角 `Open Settings (JSON)` 按钮即可打开相应的 JSON 格式配置文件，我们在这里即可定义 LaTeX 编译工具。其中：
-
-- 「编译工具」是在 `"latex-workshop.latex.tools": [ ... ]` 处进行定义，比如我们定义使用 `latexmk` 编译，即可在这里声明：
-
-  ```json
-  "latex-workshop.latex.tools": [
-    {
-      "name": "latexmk",
-      "command": "latexmk",
-      "args": [
-        "-synctex=1",
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-pdf",
-        "-outdir=%OUTDIR%",
-        "-cd",
-        "%DOC%"
-      ],
-      "env": {}
-    }
-  ]
-  ```
-
-- 「编译工具链」是在 `"latex-workshop.latex.recipes": [ ... ]` 处进行定义，比如我们为了正确生成目录，需要调用两次 `xelatex`，那么我们即可这样定义：
-
-  ```json
-  "latex-workshop.latex.recipes": [
-    {
-      "name": "xelatex * 2",
-      "tools": [
-          "xelatex",
-          "xelatex"
-      ]
-    }
-  ]
-  ```
-
-**有关编译命令与编译工具链的更多配置，请参考每一种模板的编译方法，具体问题、具体分析。**
+使用 VS Code 作为 LaTeX 编辑器时，我们需要特别配置编译工具 `tools` 与编译工具链 `recipes`。对于包含有目录、参考文献、图片与表格引用的 LaTeX 文档，我们往往需要使用多个编译工具串联编译。具体的 VS Code 编译方法，请继续阅读 [使用其中一个模板：Using one of the templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)。
 
 ### 使用 TeXstudio 编辑 LaTeX 文档
+
+> <h4>❗ 请注意</h4>
+>
+> 使用 macOS 的同学，请谨慎使用 TeXstudio，据反映 TeXstudio 有比较复杂难以解决的问题，因此请使用 Mac 的同学尽量使用 VS Code（或下文提到的付费 Texpad）来使用本模板。
 
 TeXstudio 是老牌 LaTeX 编辑器，使用跨平台技术 Qt 编写而成。虽然界面相对老旧，但是依旧可靠。我们可以去 [TeXstudio 的官网](https://www.texstudio.org/)下载安装各个系统版本的 TeXstudio。
 
 ![](https://i.loli.net/2020/03/01/sqX4DGJrphRyxaz.png)
 
-默认情况下 TeXstudio 的编译工具链均已经配置完毕，基本开箱即用。我们只需要在 TeXstudio 的设置中定义编译所用的编译器即可。
+默认情况下 TeXstudio 的编译工具链均已经配置完毕，基本开箱即用。对于如何用 TeXstudio 编译本模板，请继续阅读 [使用其中一个模板：Using one of the templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)
 
-### 徒手编译
-
-当然，你完全可以不借助任何编辑器，直接使用「命令行」编译 LaTeX 文档。以我们模板中比较常见的四步走 `xelatex -> biber -> xelatex -> xelatex` 为例子，你可以用下面的命令编译主文档为 `main.tex` 的 LaTeX 项目：
-
-```bash
-# 第一步 xelatex
-xelatex -no-pdf --interaction=nonstopmode main
-# 第二步 biber
-biber main
-# 第三步 xelatex
-xelatex -no-pdf --interaction=nonstopmode main
-# 第四步 xelatex
-xelatex --interaction=nonstopmode main
-```
-
----
-
-<h6>🤫 <strong>小声：</strong>另外，如果你是特别不差钱的 Mac 用户，希望用最好用最牛逼的 LaTeX 编辑器，你也可以去购买目前售价 $29.99 美元（约合人民币 209.69 元）的 <a href="https://www.texpad.com/">Texpad</a>。使用 macOS、iOS 原生技术栈开发，Texpad 可能是目前使用体验最顺滑的 LaTeX 编辑器，另外由于 Texpad 使用私有 LaTeX 发行版，使得 Texpad 支持实时预览成果 PDF 与双向同步滚动支持。有这方面需要（与金钱）的同学可以考虑入手。</h6>
-
----
+> <h4>🤫 小声</h4>
+>
+> 另外，如果你是特别不差钱的 Mac 用户，希望用最好用最牛逼的 LaTeX 编辑器，你也可以去购买目前售价 $29.99 美元（约合人民币 209.69 元）的 [Texpad](https://www.texpad.com/)。使用 macOS、iOS 原生技术栈开发，Texpad 可能是目前使用体验最顺滑的 LaTeX 编辑器，另外由于 Texpad 使用私有 LaTeX 发行版，使得 Texpad 支持实时预览成果 PDF 与双向同步滚动支持。有这方面需要（与金钱）的同学可以考虑入手。
 
 准备就绪后，我们就可以开始使用 BIThesis 提供的模板进行 LaTeX 文档的撰写啦！请继续阅读：[Using one of the templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)
