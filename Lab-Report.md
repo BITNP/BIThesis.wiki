@@ -6,7 +6,7 @@
 <h2>目录</h2>
 
 - [熟悉项目](#%e7%86%9f%e6%82%89%e9%a1%b9%e7%9b%ae)
-- [使用与编译方式](#%e4%bd%bf%e7%94%a8%e4%b8%8e%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
+- [编译方式与使用](#%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f%e4%b8%8e%e4%bd%bf%e7%94%a8)
 
 **🎈 说明**：这个实验报告模板是一个通用的报告模板，不适用所有实验报告要求。实验课程未提供实验报告模板时可以使用该模板。**当前本实验报告模板只包含一个封面，欢迎大家 PR 制作更多的封面。**
 
@@ -31,7 +31,7 @@
 
 ## 编译方式与使用
 
-本部分建立在你已经在本机安装成功 TexLive、MacTeX 等 LaTeX 发行版基础上，如果你还没有安装，请阅读 [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)。由于实验报告文章主体部分是中文，使用了 `ctex` 宏包，因此需要使用 `xelatex` 进行全文编译。
+本部分建立在你已经在本机安装成功 TexLive、MacTeX 等 LaTeX 发行版基础上，如果你还没有安装，请阅读 [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)。由于实验报告模板没有涉及到参考文献的使用，因此我们只需要使用 `XeLaTeX` 即可进行全文编译。
 
 整个项目的编译工具链的顺序为：
 
@@ -41,9 +41,7 @@
 -> xelatex
 ```
 
-其中，按照 VS Code 的 LaTeX Workshop 设置格式：
-
-- `xelatex` 的编译命令为：
+其中，按照 VS Code 的 LaTeX Workshop 设置格式，`xelatex` 的编译命令为：
 
 ```json
 {
@@ -62,7 +60,7 @@
 }
 ```
 
-那么，整个编译的 recipe 即为：
+整个编译的 recipe 为：
 
 ```json
 {

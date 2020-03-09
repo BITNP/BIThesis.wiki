@@ -8,11 +8,6 @@
 <h2>目录</h2>
 
 - [熟悉项目](#%e7%86%9f%e6%82%89%e9%a1%b9%e7%9b%ae)
-- [使用与编译方式](#%e4%bd%bf%e7%94%a8%e4%b8%8e%e7%bc%96%e8%af%91%e6%96%b9%e5%bc%8f)
-  - [使用 Overleaf 直接打开](#%e4%bd%bf%e7%94%a8-overleaf-%e7%9b%b4%e6%8e%a5%e6%89%93%e5%bc%80)
-  - [在本地撰写](#%e5%9c%a8%e6%9c%ac%e5%9c%b0%e6%92%b0%e5%86%99)
-    - [使用 xelatex 编译](#%e4%bd%bf%e7%94%a8-xelatex-%e7%bc%96%e8%af%91)
-    - [使用 latexmk 编译](#%e4%bd%bf%e7%94%a8-latexmk-%e7%bc%96%e8%af%91)
 - [你的内容从哪里开始？](#%e4%bd%a0%e7%9a%84%e5%86%85%e5%ae%b9%e4%bb%8e%e5%93%aa%e9%87%8c%e5%bc%80%e5%a7%8b)
   - [开始](#%e5%bc%80%e5%a7%8b)
   - [中英摘要](#%e4%b8%ad%e8%8b%b1%e6%91%98%e8%a6%81)
@@ -27,6 +22,14 @@
   - [算法模块](#%e7%ae%97%e6%b3%95%e6%a8%a1%e5%9d%97)
 
 <h6>注意：目前版本的毕业设计论文是按照北京理工大学计算机学院 2015 级毕业论文模板进行的设计与排版，如果 2016 级毕业论文模板有任何格式更新，我们会及时在这里更新。</h6>
+
+本模板已经发布在 Overleaf 上，你可以打开直接使用。点击下图所示中的 Open as Template 即可：
+
+[![open in overleaf](https://img.shields.io/badge/open%20in-Overleaf-46a247?logo=overleaf&logoColor=white&style=for-the-badge)](https://www.overleaf.com/latex/templates/bei-jing-li-gong-da-xue-ben-ke-sheng-bi-ye-she-ji-lun-wen-mo-ban/mwhjgqsncxxg)
+
+![](https://i.loli.net/2020/03/03/cXdPRAlI4BUErZ9.png)
+
+Overleaf 版本的毕业论文模板中由于没有微软版权字体「华文细黑」，导致封面的毕业论文中文大标题无法用 Word 模板中规定的字体渲染，使得最终呈现样式与要求有些出入，如果希望保证 LaTeX 模板输出和学校模板一致，那么还是推荐在本地进行撰写和编译。
 
 ## 熟悉项目
 
@@ -72,120 +75,6 @@
 主文件与其余文件之间的引用关系大致如下图所示：
 
 ![](https://i.loli.net/2020/03/07/ZtUdOoDiHuQqTCv.png)
-
-具体编译和使用，请见下文详细描述。
-
-## 使用与编译方式
-
-### 使用 Overleaf 直接打开
-
-本模板已经发布在 Overleaf 上，你可以打开直接使用：
-
-[![open in overleaf](https://img.shields.io/badge/open%20in-Overleaf-46a247?logo=overleaf&logoColor=white&style=for-the-badge)](https://www.overleaf.com/latex/templates/bei-jing-li-gong-da-xue-ben-ke-sheng-bi-ye-she-ji-lun-wen-mo-ban/mwhjgqsncxxg)
-
-![](https://i.loli.net/2020/03/03/cXdPRAlI4BUErZ9.png)
-
-Overleaf 版本的毕业论文模板中由于没有微软版权字体「华文细黑」，导致封面的毕业论文中文大标题无法用 Word 模板中规定的字体渲染，使得最终呈现样式与要求有些出入，如果希望保证 LaTeX 模板输出和学校模板一致，那么还是推荐在本地进行撰写和编译。
-
-### 在本地撰写
-
-本部分建立在你已经在本机安装成功 TexLive、MacTeX 等 LaTeX 发行版基础上，如果你还没有安装，请阅读 [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)。由于：
-
-- BIThesis 文章主体部分是中文，使用了 `ctex` 宏包，因此需要使用 `xelatex` 进行全文编译
-- 参考文献部分使用了 BibLaTeX，因此需要使用 `biber` 进行参考文献的编译
-
-#### 使用 xelatex 编译
-
-整个项目的编译工具链的顺序为：
-
-```
--> xelatex
--> biber
--> xelatex
--> xelatex
-```
-
-其中，按照 VS Code 的 LaTeX Workshop 设置格式：
-
-- `xelatex` 的编译命令为：
-
-  ```json
-  {
-      "name": "xelatex",
-      "command": "xelatex",
-      "args": [
-          "-synctex=1",
-          "-interaction=nonstopmode",
-          "-file-line-error",
-          "-pdf",
-          "-outdir=%OUTDIR%",
-          "-cd",
-          "%DOC%"
-      ],
-      "env": {}
-  }
-  ```
-
-- `biber` 的编译命令为：
-
-  ```json
-  {
-      "name": "biber",
-      "command": "biber",
-      "args": [
-          "%DOCFILE%"
-      ],
-      "env": {}
-  }
-  ```
-
-那么，整个编译的 recipe 即为：
-
-```json
-{
-    "name": "xelatex -> biber -> xelatex * 2",
-    "tools": [
-        "xelatex",
-        "biber",
-        "xelatex",
-        "xelatex"
-    ]
-}
-```
-
-#### 使用 latexmk 编译
-
-如果你使用 `latexmk`，也可以使用如下的编译方法：
-
-- `latexmk` 的编译命令：
-
-  ```json
-  {
-      "name": "latexmk",
-      "command": "latexmk",
-      "args": [
-          "-synctex=1",
-          "-interaction=nonstopmode",
-          "-file-line-error",
-          "-xelatex",
-          "-outdir=%OUTDIR%",
-          "-cd",
-          "%DOC%"
-      ],
-      "env": {}
-  },
-  ```
-
-那么，整个编译的 recipe 即为：
-
-```json
-{
-    "name": "latexmk 🔃",
-    "tools": [
-        "latexmk"
-    ]
-},
-```
 
 ## 你的内容从哪里开始？
 
@@ -242,6 +131,8 @@ Overleaf 版本的毕业论文模板中由于没有微软版权字体「华文�
 
 其中，**你不需要手动编辑「参考文献」这一文件**，只需要撰写「结论」、「附录」和「致谢」即可。这三个模块的撰写逻辑与前面正文章节的撰写逻辑是一致的。
 
+有关具体的 {\LaTeX} 语法，请参考前文中 [使用其中一个模板：Using one of the templates - 熟悉简单的 LaTeX 语法](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates#%E7%86%9F%E6%82%89%E7%AE%80%E5%8D%95%E7%9A%84-latex-%E8%AF%AD%E6%B3%95) 给出的参考链接与学习文档。以下是模板中提供的一些示例性代码。
+
 ## 参考文献管理
 
 为了保证你的毕业论文的参考文献格式标准，你需要将参考文献的 BibTeX 引用复制进入 `./misc/refs.bib`，并在正文中用 `\cite{xxx}` 的方法进行引用。
@@ -280,7 +171,7 @@ BibTeX 是一种表示、存储与引用参考文献的语法，谷歌学术中�
 \begin{figure}[htbp]
   \vspace{13pt} % 调整图片与上文的垂直距离
   \centering
-  \includegraphics[]{images/bit_logo.png}
+  \includegraphics[width=0.8\textwidth]{images/bit_logo.png}
   \caption{标题序号}\label{标题序号} % label 用来在文中索引
 \end{figure}
 ```
@@ -289,7 +180,7 @@ BibTeX 是一种表示、存储与引用参考文献的语法，谷歌学术中�
 
 - 我们首先将图片放置在了一个 `\begin{figure} ... \end{figure}` 的环境中，其中 `[htbp]` 是用于定位图片。
 - 之后，在环境中，我们首先使用 `\centering` 保证图片水平居中
-- 之后用 `\includegraphics[图片大小]{图片路径}` 的格式引用了图片本身
+- 之后用 `\includegraphics[图片大小]{图片路径}` 的格式引用了图片本身（图片大小的语法`width=0.8\textwidth` 表示图片宽度是整个页宽的 0.8 倍）
 - 最后我们定义了图片的说明文字 `\caption{图片说明}` 和图片的标签编号 `\label{图片编号}`，前者显示在图片下方起到说明注释的作用，后者让我们可以用 `\ref{图片编号}` 的语法来在正文中引用图片
 
 请注意，为了保证图片引用的格式和 Word 模板完全一致，我们手动设置了 `\vspace{13pt}` 的垂直空白，**你引用新图片时，也需要添加这一垂直空白。**
@@ -360,14 +251,14 @@ by the equation $E=mc^2$, discovered in 1905 by Albert Einstein.
   import numpy as np
 
   def incmatrix(genl1,genl2):
-      m = len(genl1)
-      n = len(genl2)
-      M = None #to become the incidence matrix
-      VT = np.zeros((n*m,1), int)  #dummy variable
+    m = len(genl1)
+    n = len(genl2)
+    M = None #to become the incidence matrix
+    VT = np.zeros((n*m,1), int)  #dummy variable
 
-      #compute the bitwise xor matrix
-      M1 = bitxormatrix(genl1)
-      M2 = np.triu(bitxormatrix(genl2),1)
+    #compute the bitwise xor matrix
+    M1 = bitxormatrix(genl1)
+    M2 = np.triu(bitxormatrix(genl2),1)
   \end{minted}
   ```
 
