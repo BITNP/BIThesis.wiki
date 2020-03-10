@@ -27,3 +27,7 @@ BIThesis 为各位提供了基于北京理工大学计算机学院教务部给�
 
 - [将 LaTeX 文档转换为 Word：Converting to Word](https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word)
 - [疑难杂症：Troubleshooting](https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting)
+
+**致谢**
+
+- [致谢：Acknowledgements](https://github.com/spencerwooo/BIThesis/wiki/Acknowledgements)

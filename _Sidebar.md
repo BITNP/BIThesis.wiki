@@ -20,6 +20,10 @@
 
 ###### [疑难杂症：Troubleshooting][troubleshooting]
 
+##### 致谢
+
+###### [致谢：Acknowledgements][acknowledgements]
+
 <br>
 
 [home]: https://github.com/spencerwooo/BIThesis/wiki
@@ -30,3 +34,4 @@
 [lab_report]: https://github.com/spencerwooo/BIThesis/wiki/Lab-Report
 [converting_to_word]: https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word
 [troubleshooting]: https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting
+[acknowledgements]: https://github.com/spencerwooo/BIThesis/wiki/Acknowledgements
