@@ -30,7 +30,7 @@
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/spencerwooo">📓 Felinae</a></td>
-    <td align="center"><a href=".">📓 1s Zhan</a></td>
+    <td align="center"><a href="https://github.com/Zephyr1106">📓 Zephyr</a></td>
   </tr>
 </table>
 
