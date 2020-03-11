@@ -38,12 +38,7 @@
 
 **本项目获得了北京理工大学教务部、北京理工大学计算机学院的认可、背书与大力支持。**
 
-<table>
-  <tr>
-    <td><a href="http://jwc.bit.edu.cn"><img src="https://i.loli.net/2020/03/10/5lVXDqyHCOSczjh.png" alt="Dept. of Undergraduate Academic Affairs" width="auto" height="60px"/></a></td>
-    <td><a href="http://cs.bit.edu.cn"><img src="https://i.loli.net/2020/03/10/bXHpTfwm1jdBuCS.png" alt="School of Computer Science and Technology, BIT" width="auto" height="60px"/></a></td>
-  </tr>
-</table>
+<a href="http://jwc.bit.edu.cn"><img src="https://i.loli.net/2020/03/10/5lVXDqyHCOSczjh.png" alt="Dept. of Undergraduate Academic Affairs" width="auto" height="60px"/></a> <a href="http://cs.bit.edu.cn"><img src="https://i.loli.net/2020/03/10/bXHpTfwm1jdBuCS.png" alt="School of Computer Science and Technology, BIT" width="auto" height="60px"/>
 
 ---
 
