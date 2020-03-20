@@ -25,12 +25,14 @@
 
 <table>
   <tr>
-    <td align="center"><img src="https://i.loli.net/2020/03/10/rRogJdmUFv7iDx3.png" width="100px" alt="Spencer Woo"></td>
+    <td align="center"><img src="https://i.loli.net/2020/03/10/rRogJdmUFv7iDx3.png" width="100px" alt="Felinae"></td>
     <td align="center"><img src="https://i.loli.net/2020/03/10/fTCIvEurgi5ezWA.png" width="100px" alt="1s Zhan"></td>
+    <td align="center"><img src="https://avatars2.githubusercontent.com/u/40333083" width="100px" alt="mwl0811"></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/spencerwooo">📓 Felinae</a></td>
+    <td align="center"><a href="https://github.com/felinae98">📓 Felinae</a></td>
     <td align="center"><a href="https://github.com/Zephyr1106">📓 Zephyr</a></td>
+    <td align="center"><a href="https://github.com/mwl0811">💻 mwl0811</a></td>
   </tr>
 </table>
 
