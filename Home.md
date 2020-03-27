@@ -19,7 +19,7 @@ BIThesis 为各位提供了基于北京理工大学计算机学院给出的「�
 **开始**
 
 - [如何开始：First things first](https://github.com/spencerwooo/BIThesis/wiki/First-things-first)
-- [下载与使用模板：Downloading and using templates](https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates)
+- [下载与使用模板：Downloading and using templates](https://github.com/spencerwooo/BIThesis/wiki/Downloading-and-using-templates)
 
 **模板**
 
