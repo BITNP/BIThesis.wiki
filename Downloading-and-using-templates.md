@@ -1,4 +1,4 @@
-<h1>📃 Using one of the templates</h1>
+<h1>📃 Downloading and using templates</h1>
 
 <h2>目录</h2>
 
