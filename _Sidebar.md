@@ -4,7 +4,7 @@
 
 ###### [如何开始：First things first][first_things_first]
 
-###### [使用其中一个模板：Using one of the templates][using_one_of_the_templates]
+###### [下载与使用模板：Downloading and using templates][downloading_and_using_templates]
 
 ##### 模板
 
@@ -28,7 +28,7 @@
 
 [home]: https://github.com/spencerwooo/BIThesis/wiki
 [first_things_first]: https://github.com/spencerwooo/BIThesis/wiki/First-things-first
-[using_one_of_the_templates]: https://github.com/spencerwooo/BIThesis/wiki/Using-one-of-the-templates
+[downloading_and_using_templates]: https://github.com/spencerwooo/BIThesis/wiki/Downloading-and-using-templates
 [proposal_report]: https://github.com/spencerwooo/BIThesis/wiki/Proposal-Report
 [final_graduation_thesis]: https://github.com/spencerwooo/BIThesis/wiki/Final-Graduation-Thesis
 [lab_report]: https://github.com/spencerwooo/BIThesis/wiki/Lab-Report
