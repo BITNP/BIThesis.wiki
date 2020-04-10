@@ -35,7 +35,7 @@
 
 ## 到 Release 页面下载你希望使用的模板
 
-为了方便各位同学使用，项目按照 Release 发布的流程，将每个模板进行打包，并在每次发版后用 GitHub Release 进行模板分发。也就是，你可以直接前本项目的 [GitHub Release 页面](https://github.com/spencerwooo/BIThesis/releases/)，直接下载你所希望使用的模板压缩包，并解压到本地进行使用。
+为了方便各位同学使用，项目按照 Release 发布的流程，将每个模板进行打包，并在每次发布后用 GitHub Release 进行模板分发。也就是，你可以直接前往本项目的 [GitHub Release 页面](https://github.com/spencerwooo/BIThesis/releases/)，直接下载你所希望使用的模板压缩包，并解压到本地进行使用。
 
 你可以点击这个链接前往最新的 Release 版本进行模板下载 👉 [BIThesis - Latest release](https://github.com/spencerwooo/BIThesis/releases/latest)
 
@@ -55,8 +55,8 @@
 
 BIThesis 中的模板编译方式大同小异，我们都会使用 `xelatex`、`biber` 以及 `latexmk` 等工具来编译它们。编译 BIThesis 有两种方法：
 
-- 使用 `xelatex` 配合 `biber` 进行编译：需要使用「四步走」`xelatex -> biber -> xelatex -> xelatex` 的编译顺序编译模板，全量编译，编译一次可能花费较长时间
-- 使用 `latexmk` 进行编译：只需要使用一次 `latexmk` 即可编译整个模板，自动识别参考文献编译器，增量编译
+- 直接使用 `latexmk` 进行编译：只需要使用一次 `latexmk` 即可编译整个模板，自动识别中文环境与参考文献编译器，增量编译
+- 使用 `xelatex` 配合 `biber` 进行编译：需要使用「四步走」`xelatex -> biber -> xelatex -> xelatex` 的编译顺序编译模板，全量编译（编译一次可能花费较长时间）
 
 这两种编译方式均可以用于编译我们的模板，大家可以综合自己的使用习惯来挑选工具。事实上，后面我们将要介绍的 LaTeX 编辑器，它们背后所使用的编译方法就是运行这里提到的两种编译工具。只是我们需要单独配置编辑器的编译方法，才能让编辑器正确的调用编译方式，编译我们的 LaTeX 文档。
 
@@ -70,8 +70,18 @@ BIThesis 中的模板编译方式大同小异，我们都会使用 `xelatex`、`
 
 ### 徒手编译
 
+> 不推荐，比较繁琐，下面有配合 LaTeX 编辑器更为方便的编译方法。这里仅供参考。
+
 当然，你完全可以不借助任何编辑器，直接使用「命令行」编译 LaTeX 文档。
 
+#### 使用 `latexmk` 编译
+
+如果你使用 `latexmk` 编译模板，那么你只需要使用如下的命令即可编译主文件为 `main.tex` 的 LaTeX 项目：
+
+```bash
+# 只需要调用一次 latexmk 工具即可
+latexmk -synctex=1 -interaction=nonstopmode -file-line-error -xelatex main.tex
+```
 #### 使用 `xelatex` 编译
 
 如果你使用 `xelatex` 编译项目，那么你需要按照下面的顺序依次调用 `xelatex` 与 `biber` 命令行工具：
@@ -91,21 +101,48 @@ xelatex -no-pdf --interaction=nonstopmode main
 xelatex --interaction=nonstopmode main
 ```
 
-#### 使用 `latexmk` 编译
-
-如果你使用 `latexmk` 编译模板，那么你只需要使用如下的命令即可编译主文件为 `main.tex` 的 LaTeX 项目：
-
-```bash
-# 只需要调用一次 latexmk 工具即可
-latexmk -synctex=1 -interaction=nonstopmode -file-line-error -xelatex main.tex
-```
-
 ### 使用 VS Code 撰写与编译 LaTeX 模板
 
 VS Code 的设置项目可以通过快捷键 `ctrl/cmd + ,` 打开 UI 设置界面，之后点击右上角 `Open Settings (JSON)` 按钮即可打开相应的 JSON 格式配置文件，我们在这里即可定义 LaTeX 编译工具。其中：
 
-- “编译工具”是在 `"latex-workshop.latex.tools": [ ... ]` 处进行定义，即我们在这里定义每次调用工具 `xelatex` 或 `latexmk` 时所执行的命令
-- “编译工具链”是在 `"latex-workshop.latex.recipes": [ ... ]` 处进行定义，即我们在这里定义编译整个文档的工具链。对我们的模板第一种编译方式来说，就是定义 `xelatex -> biber -> xelatex -> xelatex`「四步走」的串联过程
+- “编译工具”是在 `"latex-workshop.latex.tools": [ ... ]` 处进行定义，即我们在这里定义每次调用工具 `latexmk` 或 `xelatex` 时所执行的命令
+- “编译工具链”是在 `"latex-workshop.latex.recipes": [ ... ]` 处进行定义，即我们在这里定义编译整个文档的工具链。对我们的模板使用 `xelatex` 的编译方式来说，就是定义 `xelatex -> biber -> xelatex -> xelatex`「四步走」的串联过程
+
+#### 使用 `latexmk` 编译
+
+这种方法我们只需要使用 `latexmk` 这一个命令行工具。我们在 VS Code 的设置中添加如下的内容定义这一工具：
+
+```json
+"latex-workshop.latex.tools": [
+  {
+    "name": "latexmk",
+    "command": "latexmk",
+    "args": [
+      "-synctex=1",
+      "-interaction=nonstopmode",
+      "-file-line-error",
+      "-xelatex",
+      "-outdir=%OUTDIR%",
+      "-cd",
+      "%DOC%"
+    ],
+    "env": {}
+  },
+]
+```
+
+之后我们再填入下面的内容定义整个工具链（只有一个 `latexmk`）：
+
+```json
+"latex-workshop.latex.recipes": [
+  {
+    "name": "latexmk",
+    "tools": [
+      "latexmk"
+    ]
+  },
+]
+```
 
 #### 使用 `xelatex` 编译
 
@@ -154,49 +191,13 @@ VS Code 的设置项目可以通过快捷键 `ctrl/cmd + ,` 打开 UI 设置界�
 ]
 ```
 
-#### 使用 `latexmk` 编译
-
-这种方法我们只需要使用 `latexmk` 这一个命令行工具。我们在 VS Code 的设置中添加如下的内容定义这一工具：
-
-```json
-"latex-workshop.latex.tools": [
-  {
-    "name": "latexmk",
-    "command": "latexmk",
-    "args": [
-      "-synctex=1",
-      "-interaction=nonstopmode",
-      "-file-line-error",
-      "-xelatex",
-      "-outdir=%OUTDIR%",
-      "-cd",
-      "%DOC%"
-    ],
-    "env": {}
-  },
-]
-```
-
-之后我们再填入下面的内容定义整个工具链（只有一个 `latexmk`）：
-
-```json
-"latex-workshop.latex.recipes": [
-  {
-    "name": "latexmk",
-    "tools": [
-      "latexmk"
-    ]
-  },
-]
-```
-
-之后，我们使用快捷键 `ctrl/cmd + shift + P` 打开命令执行栏，并搜索「LaTeX Workshop: Build with recipe」，并选择你所用的 recipe（即上面配置的工具链），即可编译整个 LaTeX 项目。
+之后，我们使用快捷键 `ctrl/cmd + shift + P` 打开命令执行栏，并搜索「LaTeX Workshop: Build with recipe」，并选择你所用的 recipe（即上面配置的工具链），即可编译整个 LaTeX 项目。不论用上面介绍的哪种方法，都可以正确的编译 BIThesis 的模板。
 
 ![](https://i.loli.net/2020/03/09/2c1uEYlUFjRxJ9w.png)
 
 ### 使用 TeXstudio 撰写与编译 LaTeX 模板
 
-TeXstudio 的编译工具大部分已经为我们配置完毕，我们只需要在 TeXstudio 的设置中定义编译所用的编译器即可。在 TeXstudio 中点击「选项 » 设置 TeXstudio」，在打开的窗口中选择“构建”，并在元命令里面将“默认编译器”设置为 `xelatex` 或 `latexmk`，将默认文献工具设置为 `biber` 即可。
+TeXstudio 的编译工具大部分已经为我们配置完毕，我们只需要在 TeXstudio 的设置中定义编译所用的编译器即可。在 TeXstudio 中点击「选项 » 设置 TeXstudio」，在打开的窗口中选择「构建」，并在元命令里面将「默认编译器」设置为 `latexmk` 或 `xelatex`，将默认文献工具设置为 `biber` 即可。
 
 ![](https://i.loli.net/2020/03/09/qYbDPjw6moLUIS3.png)
 
