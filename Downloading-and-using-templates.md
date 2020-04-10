@@ -6,11 +6,12 @@
 - [到 Release 页面下载你希望使用的模板](#%e5%88%b0-release-%e9%a1%b5%e9%9d%a2%e4%b8%8b%e8%bd%bd%e4%bd%a0%e5%b8%8c%e6%9c%9b%e4%bd%bf%e7%94%a8%e7%9a%84%e6%a8%a1%e6%9d%bf)
 - [编译模板](#%e7%bc%96%e8%af%91%e6%a8%a1%e6%9d%bf)
   - [徒手编译](#%e5%be%92%e6%89%8b%e7%bc%96%e8%af%91)
-    - [使用 `xelatex` 编译](#%e4%bd%bf%e7%94%a8-xelatex-%e7%bc%96%e8%af%91)
     - [使用 `latexmk` 编译](#%e4%bd%bf%e7%94%a8-latexmk-%e7%bc%96%e8%af%91)
+    - [使用 `xelatex` 编译](#%e4%bd%bf%e7%94%a8-xelatex-%e7%bc%96%e8%af%91)
   - [使用 VS Code 撰写与编译 LaTeX 模板](#%e4%bd%bf%e7%94%a8-vs-code-%e6%92%b0%e5%86%99%e4%b8%8e%e7%bc%96%e8%af%91-latex-%e6%a8%a1%e6%9d%bf)
-    - [使用 `xelatex` 编译](#%e4%bd%bf%e7%94%a8-xelatex-%e7%bc%96%e8%af%91-1)
     - [使用 `latexmk` 编译](#%e4%bd%bf%e7%94%a8-latexmk-%e7%bc%96%e8%af%91-1)
+    - [使用 `xelatex` 编译](#%e4%bd%bf%e7%94%a8-xelatex-%e7%bc%96%e8%af%91-1)
+    - [调用相应的编译 recipe](#%e8%b0%83%e7%94%a8%e7%9b%b8%e5%ba%94%e7%9a%84%e7%bc%96%e8%af%91-recipe)
   - [使用 TeXstudio 撰写与编译 LaTeX 模板](#%e4%bd%bf%e7%94%a8-texstudio-%e6%92%b0%e5%86%99%e4%b8%8e%e7%bc%96%e8%af%91-latex-%e6%a8%a1%e6%9d%bf)
 - [继续阅读相应的模板使用指南](#%e7%bb%a7%e7%bb%ad%e9%98%85%e8%af%bb%e7%9b%b8%e5%ba%94%e7%9a%84%e6%a8%a1%e6%9d%bf%e4%bd%bf%e7%94%a8%e6%8c%87%e5%8d%97)
 
@@ -55,8 +56,8 @@
 
 BIThesis 中的模板编译方式大同小异，我们都会使用 `xelatex`、`biber` 以及 `latexmk` 等工具来编译它们。编译 BIThesis 有两种方法：
 
-- 直接使用 `latexmk` 进行编译：只需要使用一次 `latexmk` 即可编译整个模板，自动识别中文环境与参考文献编译器，增量编译
-- 使用 `xelatex` 配合 `biber` 进行编译：需要使用「四步走」`xelatex -> biber -> xelatex -> xelatex` 的编译顺序编译模板，全量编译（编译一次可能花费较长时间）
+- 直接使用 `latexmk` 进行编译：只需要使用一次 `latexmk` 即可编译整个模板，自动识别中文环境与参考文献编译器，增量编译（推荐使用，编译比较方便快速 🚀）
+- 使用 `xelatex` 配合 `biber` 进行编译：需要使用「四步走」`xelatex -> biber -> xelatex -> xelatex` 的编译顺序编译模板，全量编译（编译一次可能花费较长时间 🐌）
 
 这两种编译方式均可以用于编译我们的模板，大家可以综合自己的使用习惯来挑选工具。事实上，后面我们将要介绍的 LaTeX 编辑器，它们背后所使用的编译方法就是运行这里提到的两种编译工具。只是我们需要单独配置编辑器的编译方法，才能让编辑器正确的调用编译方式，编译我们的 LaTeX 文档。
 
@@ -70,7 +71,7 @@ BIThesis 中的模板编译方式大同小异，我们都会使用 `xelatex`、`
 
 ### 徒手编译
 
-> 不推荐，比较繁琐，下面有配合 LaTeX 编辑器更为方便的编译方法。这里仅供参考。
+> 🙅‍ 不推荐，比较繁琐，下面有配合 LaTeX 编辑器更为方便的编译方法。这里仅供参考。
 
 当然，你完全可以不借助任何编辑器，直接使用「命令行」编译 LaTeX 文档。
 
@@ -82,6 +83,7 @@ BIThesis 中的模板编译方式大同小异，我们都会使用 `xelatex`、`
 # 只需要调用一次 latexmk 工具即可
 latexmk -synctex=1 -interaction=nonstopmode -file-line-error -xelatex main.tex
 ```
+
 #### 使用 `xelatex` 编译
 
 如果你使用 `xelatex` 编译项目，那么你需要按照下面的顺序依次调用 `xelatex` 与 `biber` 命令行工具：
@@ -191,7 +193,9 @@ VS Code 的设置项目可以通过快捷键 `ctrl/cmd + ,` 打开 UI 设置界�
 ]
 ```
 
-之后，我们使用快捷键 `ctrl/cmd + shift + P` 打开命令执行栏，并搜索「LaTeX Workshop: Build with recipe」，并选择你所用的 recipe（即上面配置的工具链），即可编译整个 LaTeX 项目。不论用上面介绍的哪种方法，都可以正确的编译 BIThesis 的模板。
+#### 调用相应的编译 recipe
+
+最后，我们使用快捷键 `ctrl/cmd + shift + P` 打开命令执行栏，并搜索「LaTeX Workshop: Build with recipe」，并选择你所用的 recipe（即上面配置的工具链），即可编译整个 LaTeX 项目。不论用上面介绍的哪种方法，都可以正确的编译 BIThesis 的模板。
 
 ![](https://i.loli.net/2020/03/09/2c1uEYlUFjRxJ9w.png)
 
