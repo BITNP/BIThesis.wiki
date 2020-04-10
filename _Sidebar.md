@@ -1,4 +1,4 @@
-### 目录
+<!-- ### 目录
 
 ###### [主页：Home][home]
 
@@ -34,4 +34,6 @@
 [lab_report]: https://github.com/spencerwooo/BIThesis/wiki/Lab-Report
 [converting_to_word]: https://github.com/spencerwooo/BIThesis/wiki/Converting-to-Word
 [troubleshooting]: https://github.com/spencerwooo/BIThesis/wiki/Troubleshooting
-[acknowledgements]: https://github.com/spencerwooo/BIThesis/wiki/Acknowledgements
+[acknowledgements]: https://github.com/spencerwooo/BIThesis/wiki/Acknowledgements -->
+
+**Deprecated.**
